@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#FFF9F0">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="description" content="Throw a dart at the world and discover your next trip.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Dart Traveler</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23FFF9F0'/%3E%3Ccircle cx='50' cy='50' r='31' fill='none' stroke='%2312B8B0' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='11' fill='%23FF6B5F'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@500;600;700&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>/*{{CSS}}*/</style>
+</head>
+<body>
+
+<div id="stage"><canvas id="map"></canvas><div id="vignette"></div><div id="scrim"></div><div id="attrib"></div></div>
+
+<div id="app">
+
+  <!-- ══ DISCOVER ══ -->
+  <section class="screen on" id="home">
+    <header id="topbar">
+      <div class="brand"><span>🎯</span> Dart Traveler <div class="hud" id="hud"></div></div>
+      <h1 class="h-hero">Where will you travel next?</h1>
+      <button class="xp" id="xpBar" aria-label="Your level and passport"></button>
+    </header>
+    <div class="throw-zone">
+      <button class="throw" id="throwBtn">🎯 Hold to aim</button>
+      <p class="charge-hint" id="throwSub">Hold · steady · let go</p>
+    </div>
+    <div class="map-window" id="mapWindow"></div>
+    <div class="home-foot">
+      <div class="today" id="today"></div>
+      <div class="throw-row">
+        <button id="advBtn">🎛️ Advanced filters</button>
+        <button id="surpriseBtn">🎲 Surprise me</button>
+      </div>
+      <button class="playline" id="styleBtn"><i>🎮</i><span id="styleName">Classic</span> · change play style</button>
+      <p class="tiny" id="homeSummary"></p>
+    </div>
+  </section>
+
+  <!-- ══ TRIPS ══ -->
+  <section class="screen" id="trips">
+    <div class="scroll"><h2 class="h-screen">Trips</h2>
+      <p class="sub">Places you decided to actually go.</p>
+      <div id="tripsBody"></div></div>
+  </section>
+
+  <!-- ══ WISHLIST ══ -->
+  <section class="screen" id="wishlist">
+    <header class="screen-top">
+      <div class="wish-head">
+        <div>
+          <h2 class="h-screen" style="margin-top:0">Wishlist</h2>
+          <p class="sub">The places you already know you want.</p>
+        </div>
+        <svg class="heart-hand" viewBox="0 0 120 108" aria-hidden="true">
+          <path d="M60 100C46 89 20 71 11 51 2 32 12 12 31 9c13-2 24 6 29 17 5-11 15-19 28-17 20 3 30 23 21 42-9 20-35 38-49 49z"
+                fill="none" stroke="#FF6B5F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M40 30c-9 2-13 10-11 19" fill="none" stroke="#FFC857" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </header>
+    <div class="map-window"></div>
+    <div class="screen-foot"><div id="wishBody"></div></div>
+  </section>
+
+  <!-- ══ JOURNAL ══ -->
+  <section class="screen" id="journal">
+    <div class="scroll"><h2 class="h-screen">Journal</h2>
+      <p class="sub">What it was actually like.</p>
+      <div id="journalBody"></div></div>
+  </section>
+
+  <!-- ══ PROFILE ══ -->
+  <section class="screen" id="profile">
+    <div class="scroll"><h2 class="h-screen">Passport</h2>
+      <p class="sub">Every place the dart has found, and everything you've earned.</p>
+      <div id="profileBody"></div></div>
+  </section>
+
+  <nav id="nav">
+    <button data-go="home" class="on"><i>🎯</i>Discover</button>
+    <button data-go="trips"><i>🧳</i>Trips</button>
+    <button data-go="wishlist"><i>❤️</i>Wishlist</button>
+    <button data-go="journal"><i>📖</i>Journal</button>
+    <button data-go="profile"><i>🛂</i>Passport</button>
+  </nav>
+</div>
+
+<!-- ══ throw sequence ══ -->
+<div id="throwing">
+  <div class="throw-copy"></div>
+  <div class="throw-scope"></div>
+  <div class="reel" id="reel"></div>
+  <div class="aim-badge" id="aimBadge"></div>
+  <p class="aim-tip" id="aimTip"></p>
+  <button id="aimX" aria-label="Put the dart down">✕</button>
+  <button id="skip">Speed it up ⏩</button>
+</div>
+<canvas id="fx"></canvas>
+<div id="reveal"></div>
+<div id="resultCatch"></div>
+<div id="result"></div>
+
+<!-- ══ choice dart ══ -->
+<div id="board">
+  <h2 id="boardTitle"></h2>
+  <p class="tiny" id="boardSub"></p>
+  <canvas id="boardCanvas"></canvas>
+  <div class="board-out" id="boardOut"></div>
+</div>
+
+<!-- ══ sheet ══ -->
+<div class="sheet-wrap" id="sheet">
+  <div class="sheet-bg"></div>
+  <div class="sheet">
+    <div class="sheet-head"></div>
+    <div class="sheet-body"></div>
+    <div class="sheet-foot"></div>
+  </div>
+</div>
+
+<div id="party"></div>
+<div id="toast"></div>
+<div id="install">
+  <span style="font-size:20px">🎯</span>
+  <p>Add Dart Traveler to your home screen?</p>
+  <button class="btn ghost" id="installNo">No</button>
+  <button class="btn primary" id="installYes">Add</button>
+</div>
+
+<script>/*{{JS}}*/</script>
+</body>
+</html>
