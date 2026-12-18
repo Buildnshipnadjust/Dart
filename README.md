@@ -2,7 +2,7 @@
 
 Throw a dart at the world and find your next trip.
 
-**Play it:** https://buildnshipnadjust.github.io/dart/ (works once GitHub Pages is switched on, see below)
+**Play it:** https://buildnshipnadjust.github.io/Dart/ (works once GitHub Pages is switched on, see below)
 
 ## What's in v6.0
 
@@ -28,7 +28,7 @@ When a new version is pushed, close and reopen the app. The newest version loads
 
 ## Switching on the test link (once)
 
-On github.com, in the `dart` repo: **Settings → Pages → Build and deployment → Source: Deploy from a branch →
+On github.com, in the `Dart` repo, first make it public (**Settings → General → Danger Zone → Change visibility → Public**; free accounts can only publish public repos). Then **Settings → Pages → Build and deployment → Source: Deploy from a branch →
 Branch: `main`, folder `/ (root)` → Save**. The link is live about a minute later.
 
 ## Files
